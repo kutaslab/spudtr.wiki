@@ -1,8 +1,16 @@
+# Version and release policy
+
+* Version strings are Major.Minor.Patch (M.N.P) according to [Semantic Versioning 2.0.0](https://semver.org/)
+
+* Stable M.N.P versions are tagged vM.N.P and released on github with corresponding uploads to Anaconda Cloud and PyPI as version M.N.P. Stable releases are snapshots and not subject to change.
+
+* After a stable release, the master branch version is M.N.P+1 until the next stable release. Commits to master branch are uploaded to Anaconda Cloud on the "pre-release" label. The github master branch and Anaconda pre-releases are in development and subject to change.
+
 # Best practices
 
 * Never work directly on the master branch in either local or github repos.
 * Never `git rebase` any branch that lives on github, master or otherwise.
-* Never use git tags beginning with the letter `v` unless releasing a version.
+* Never use git tags beginning with the letter `v` unless releasing a stable version.
 
 * Always work on local branches and `git push origin` the changes to github.
 * Always do your main debugging and testing on working branches. Once a pull request is started, changes should only be to fix issues with TravisCI, conda build, packaging, and deployment issues on TravisCI and Anaconda Cloud.
@@ -48,16 +56,16 @@ This step refreshes master with reasonably solid changes and bug fixes between s
 
 Pull requests to master automatically trigger conda builds and upload to Anaconda Cloud label/pre-release.
 
-The automatic upload to Anaconda Cloud can be disabled temporarily by changing the master version number in `__init__.py` to something other than Major.Minor.Patch, e.g., `0.0.7.dev1` and re-enabled by setting it back, e.g., `0.0.7`.
+The automatic upload to Anaconda Cloud can be disabled by changing the master version number in `__init__.py` to something other than Major.Minor.Patch, e.g., `0.0.7.dev1` and re-enabled by setting it back, e.g., `0.0.7`.
 
-* First, confirm the version numbers in the working branch match master: **__init__.py** and conda **meta.yaml** `{% version = Major.Minor.Patch %}` are
-  identical, strictly numeric Major.Minor.Patch and the Patch number is 1 greater than the latest Major.Minor.Patch on Anaconda Cloud and PyPI.
+* First, confirm the version numbers in the working branch match master: **__init__.py** and conda **meta.yaml** `{% version = M.N.P %}` are
+  identical, strictly numeric Major.Minor.Patch and the Patch number is 1 greater than the latest M.N.P on Anaconda Cloud and PyPI.
 
 * Make the pull request.
 
-* When TravisCI passes, merge or squash merge the pull request.
+* When TravisCI passes, merge or squash merge the pull request, which triggers a TravisCI build.
 
-* Confirm the merge deployed on Anaconda Cloud on label/pre-release. The merge will be the most recent `*.tar.bz2` files and the merge commit hash will be in the file name. 
+* After CI build confirm the merge deployed on Anaconda Cloud on label/pre-release. The current git commit hash on github master should match the new `*.tar.bz2` files and the merge commit hash will be in the file name. 
 
 * Confirm the docs deployed on `kutaslab.githubio.com` (this site may take some time to refresh).
 
@@ -82,7 +90,7 @@ Stable versions of master are snapshots. Taking the snapshot freezes that versio
 
 * Semantic versioning https://semver.org/
 
-  Package versions must have version strings `Major.Minor.Patch` that conform to Python PEP 440 semantic versioning guidlines, where `Major`, `Minor`, 
+  Package versions must have version strings `Major.Minor.Patch` that conform to Python PEP 440 semantic versioning guidelines, where `Major`, `Minor`, 
   and `Patch` are each a sequence of digits without leading 0's.
 
   Given a version number MAJOR.MINOR.PATCH, increment the:
