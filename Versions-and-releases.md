@@ -1,6 +1,8 @@
 # Version and release policy
 
-* Version strings are Major.Minor.Patch (M.N.P) according to [Semantic Versioning 2.0.0](https://semver.org/)
+* Version strings are Major.Minor.Patch (M.N.P) according to [Semantic Versioning 2.0.0](https://semver.org/), in particular,
+
+  **Major version zero (0.y.z) is for initial development. Anything MAY change at any time. The public API SHOULD NOT be considered stable.**
 
 * Stable M.N.P versions are tagged vM.N.P and released on github with corresponding uploads to Anaconda Cloud and PyPI as version M.N.P. Stable releases are snapshots and not subject to change.
 
@@ -100,3 +102,5 @@ Stable versions of master are snapshots. Taking the snapshot freezes that versio
   PATCH version when you make backwards compatible bug fixes  
 
   Additional labels for pre-release and build metadata are available as extensions to the MAJOR.MINOR.PATCH format.
+
+  Major version zero (0.y.z) is for initial development. Anything MAY change at any time. The public API SHOULD NOT be considered stable.
