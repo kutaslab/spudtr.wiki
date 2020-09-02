@@ -1,5 +1,7 @@
 Notes on how to set up an new/updated conda environment for developing spudtr
 
+All of these commands are run at a shell command prompt, not in python.
+
 1. create a fresh conda environment with the latest development version of spudtr like so:
 
 ```
@@ -22,10 +24,10 @@ Yes, this is a bit strange ... it asks pip to uninstall the conda version of spu
 3.  Verify that spudtr is installed in development mode like so:
 
 ```
-python -c "import spudtr; print(spudtr.__file)"
+python -c "import spudtr; print(spudtr.__file__)"
 ```
 
-The result should be the `spudtr __init__.py` file in your **local git repo** like `~/my_projects/spudtr/spudtr/__init__.py` **NOT** in the environment site-packages, like `~/.conda/envs/ENV_NAME/lib/python3.7/site-packages/spudtr/spudtr/__init__.py`
+The result should be the `__init__.py` file in your **local git repo** like `~/my_projects/spudtr/spudtr/__init__.py` **NOT** in the environment site-packages, like `~/.conda/envs/ENV_NAME/lib/python3.7/site-packages/spudtr/spudtr/__init__.py`
 
 And `conda list` should show spudtr as on the channel `<develop>` something like this:
 ```
