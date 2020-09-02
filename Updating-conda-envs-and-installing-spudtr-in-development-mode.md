@@ -5,8 +5,9 @@ All of these commands are run at a shell command prompt, not in python.
 1. create a fresh conda environment with the latest development version of spudtr like so:
 
 ```
-conda create -n ENV_NAME spudtr -c kutaslab/label/pre-release -c defaults -c conda-forge
+conda create -n ENV_NAME 
 conda activate ENV_NAME
+conda install spudtr -c kutaslab/label/pre-release -c defaults -c conda-forge
 ```
 
 This is useful because it installs a minimal environment with the latest compatible versions of the spudtr dependencies ... numpy, scipy, pandas, mne, etc. This is essentially what TravisCI does when it builds `spudtr` for pytesting.
