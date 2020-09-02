@@ -51,6 +51,9 @@ conda install nbsphinx sphinx_rtd_theme -c conda-forge
 ```
 git checkout master
 git pull origin master
+# git branch new_working_branch
+# git checkout new_working_branch 
+# or this two in one
 git checkout -b new_working_branch
 ```
 
