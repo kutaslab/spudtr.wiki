@@ -17,7 +17,7 @@ pip install -e .
 ```
 Pip is able to uninstall the spudtr package that conda installed if it can find it. If it doesn't work, try deactivating and reactivating the environment, and doing it again. 
 
-Yes, this is a bit strange ... it asks pip to uninstall the conda version of spudtr you just installed and then install the local spudtr package in development mode. Doing this means that `python import spudtr` in this environment loads the package from your local repo so the changes you make show up in the pytests, notebooks, etc.. in this environment.
+Yes, this is a bit strange ... it asks pip to uninstall the conda version of spudtr you just installed and then install the local spudtr package in development mode. Doing this means that python `import spudtr` in this environment loads the package from your local repo so the changes you make show up in the pytests, notebooks, etc.. in this environment.
 
 3.  Verify that spudtr is installed in development mode like so:
 
