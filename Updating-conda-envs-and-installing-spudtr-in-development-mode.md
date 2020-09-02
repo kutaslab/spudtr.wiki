@@ -1,4 +1,4 @@
-Notes on how to setup an new/updated conda environment for developing spudtr
+Notes on how to set up an new/updated conda environment for developing spudtr
 
 1. create a fresh conda environment with the latest development version of spudtr like so:
 
