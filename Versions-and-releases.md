@@ -1,17 +1,48 @@
 # Version and release policy
 
-* Version strings are Major.Minor.Patch (M.N.P) according to [Semantic Versioning 2.0.0](https://semver.org/), in particular,
+## Semantic Versioning
+
+Version strings are Major.Minor.Patch (M.N.P) according to [Semantic Versioning 2.0.0](https://semver.org/), in particular,
 
   **Major version zero (0.y.z) is for initial development. Anything MAY change at any time. The public API SHOULD NOT be considered stable.**
 
-* Stable M.N.P versions are tagged vM.N.P and released on github with corresponding uploads to Anaconda Cloud and PyPI as version M.N.P. Stable releases are snapshots and not subject to change.
+## Stable M.N.P releases (rare)
 
-* After a stable release, the master branch version is M.N.P+1 until the next stable release. Commits to master branch are uploaded to Anaconda Cloud on the "pre-release" label. The github master branch and Anaconda pre-releases are in development and subject to change.
+Github manual releases tagged vM.N.P on master branch are stable releases and auto-deploy to Anaconda Cloud `kutaslab/label/main` and PyPI as version M.N.P as stable release M.N.P, a snapshot, not subject to change.
+
+## Development M.N.P.devX pre-releases (common).
+
+Commits to dev branch tagged M.N.P.devX are auto-deployed to Anaconda Cloud `kutaslab/label/pre-release`. These .devX releases are work in progress, available for testing and general use but subject to (breaking) changes in subsequent .devX releases.
+
+## Development and release cycle.
+
+The cycle begins with all repo M.N.P versions synced: github branch master == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == version M.N.P.
+
+After a stable M.N.P release the development version on the **dev** branch (immediately) increments the patch P and resets the .devX extension to M.N.P+1.dev0. 
+
+Subsequent commits to dev increment the .devX extension which TravisCI deploys to conda label/pre-release.
+
+When development cycle ends, the .devX extension is dropped for the final development commit on dev branch which auto-deploys M.N.P to conda label/pre-release.
+
+The dev branch with M.N.P. is pulled to master and (immediately) followed by a github manual release tagged vM.N.P which auto-deploys docs to gh-pages, conda label/main and PyPI.
+
+At this point all the repos are synced: github branch master == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == stable release M.N.P.
+
+Example version sequence (chronological order, note Anaconda Cloud Files are sorted in reverse chronological order, newest first)
+
+| version | branch master | branch dev | conda label main | conda label pre-release | PyPI | gh-pages |
+| ------- |--- | --- | --- | --- | --- | --- |
+| 0.0.9 | x | x | x | x | x | x |
+| 0.0.10.dev0 |  | x |  | x |  | |
+| 0.0.10.dev1 |   | x |  | x |  | |
+| 0.0.10 | x | x | x | x | x | x |
+| 0.0.11.dev0 |   | x |  | x |  | |
 
 # Best practices
 
 * Never work directly on the master branch in either local or github repos.
 * Never `git rebase` any branch that lives on github, master or otherwise.
+* If you `git rebase --interactive` on a local branch **only** modify commits that have not yet been pushed to github. 
 * Never use git tags beginning with the letter `v` unless releasing a stable version.
 
 * Always work on local branches and `git push origin` the changes to github.
@@ -31,66 +62,60 @@
    Then create and checkout the new working branch from the updated local master
 
    ```  
-   git checkout -b new_dev_branch
+   git checkout -b new_working_branch
    ```
 
 * Make and test the revisions ... code, pytest.
-* When tests pass, git commit on the working branch and push to github.
+* When tests pass, git commit the local working branch and push to github.
   * The first time you push, set the tracking branch like so:
 
-    ```git push --set-upstream origin new_dev_branch```
+    ```git push --set-upstream origin new_working_branch```
 
-  * After that, when you are on the new_dev_branch, subsequent pushes can use the short form:
+  * After that, you can push the current local branch with the short form:
  
     ```git push origin```
 
 
-## On the github and TravisCI website
-* Confirm the working branch made it to github.
-* Confirm the working branch passes TravisCI tests.
+## Verify the push and CI
 
-When the development work is done and TravisCI tests pass, make a pull request (PR) to master on github, see next.
+* Go to the repo on github.com and confirm the working branch is updated as expected.
+* Go to travis-ci.com and confirm the latest commit passes the TravisCI build.
 
+When the development is done on the working branch and TravisCI is passing, make a pull request (PR) to the **dev** branch on github, see next.
 
-# Pull request (PR) to master on github
+# Pull request (PR) to dev on github
 
-This step refreshes master with reasonably solid changes and bug fixes between stable releases.
+This step refreshes the dev with reasonably solid changes and bug fixes between stable releases.
 
-Pull requests to master automatically trigger conda builds and upload to Anaconda Cloud label/pre-release.
-
-The automatic upload to Anaconda Cloud can be disabled by changing the master version number in `__init__.py` to something other than Major.Minor.Patch, e.g., `0.0.7.dev1` and re-enabled by setting it back, e.g., `0.0.7`.
-
-* First, confirm the version numbers in the working branch match master: **__init__.py** and conda **meta.yaml** `{% version = M.N.P %}` are
-  identical, strictly numeric Major.Minor.Patch and the Patch number is 1 greater than the latest M.N.P on Anaconda Cloud and PyPI.
+* First, confirm the version string in __init__.py increments is strictly M.N.P+1.devX where P+1 increments the patch version P of the previous stable release vM.N.P
 
 * Make the pull request.
 
-* When TravisCI passes, merge or squash merge the pull request, which triggers a TravisCI build.
+* When TravisCI passes, merge the pull request, which triggers a TravisCI build.
 
-* After CI build confirm the merge deployed on Anaconda Cloud on label/pre-release. The current git commit hash on github master should match the new `*.tar.bz2` files and the merge commit hash will be in the file name. 
-
-* Confirm the docs deployed on `kutaslab.githubio.com` (this site may take some time to refresh).
+* After CI build confirm the merge deployed on Anaconda Cloud on label/pre-release.
 
 
-# Stable release bumps master version number
+# Stable release
 
-Stable versions of master are snapshots. Taking the snapshot freezes that version of master, so the master Major.Minor.Patch version must be incremented immediately after the release.
+Stable releases burn version numbers on PyPI so do all testing on dev branch and only do a stable release on master when everything is truly ready.
 
-* Go to the Releases tab and make a new release:
-  * For the tag use (exactly) `vMajor.Minor.Patch`,  i.e., the package version preceded by a single lowercase letter `v`, as in `v0.0.2`. 
-  * For the description drop the `v`, e.g., just `0.0.2`. 
-  * For the release notes, describe the changes.
+In quick succession:
 
-* Confirm the release passes TravisCI.
-* Confirm the new release deployed on Anaconda Cloud on label/main
-* Confirm the new docs deployed on `kutaslab.githubio.com` (this site may take some time to refresh).
-* Increment the the version number in `spudtr/__init__.py` and `conda/meta.yaml` immediately to one of these according to semantic versioning:
+* Double check the M.N.P version string on master in __init__.py increments the previous version string.
 
-  * Major.Minor.Patch+1
-  * Major.Minor+1.0
-  * Major+1.0.0 
+* On dev branch drop the .devX extension from the M.N.P.devX version string and commit.
 
-* Semantic versioning https://semver.org/
+* Make a pull request to master, tests pass and merge the PR.
+
+* Check the version string on master __init__.py is M.N.P one last time.
+
+* Do a manual github release tagged (exactly) vM.N.P with title M.N.P
+
+* Verify the M.N.P version is uploaded on conda main and PyPI and the gh-pages docs refreshed.
+
+
+# Semantic versioning summary: [](https://semver.org/)
 
   Package versions must have version strings `Major.Minor.Patch` that conform to Python PEP 440 semantic versioning guidelines, where `Major`, `Minor`, 
   and `Patch` are each a sequence of digits without leading 0's.
