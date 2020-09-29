@@ -14,7 +14,7 @@ Github manual releases tagged vM.N.P on master branch are stable releases and au
 
 Commits to dev branch tagged M.N.P.devX are auto-deployed to Anaconda Cloud `kutaslab/label/pre-release`. These .devX releases are work in progress, available for testing and general use but subject to (breaking) changes in subsequent .devX releases.
 
-## Development and release cycle.
+# Development cycle.
 
 The cycle begins with all repo M.N.P versions synced: github branch master == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == version M.N.P.
 
@@ -38,7 +38,7 @@ Example version sequence (chronological order, note Anaconda Cloud Files are sor
 | 0.0.10 | x | x | x | x | x | x |
 | 0.0.11.dev0 |   | x |  | x |  | |
 
-# Best practices
+# Development: Best practices
 
 * Never work directly on the master branch in either local or github repos.
 * Never `git rebase` any branch that lives on github, master or otherwise.
@@ -49,39 +49,30 @@ Example version sequence (chronological order, note Anaconda Cloud Files are sor
 * Always do your main debugging and testing on working branches. Once a pull request is started, changes should only be to fix issues with TravisCI, conda build, packaging, and deployment issues on TravisCI and Anaconda Cloud.
 
 
-# Development Phase
+# Development: How-to
 
-## On the local computer and git repo
+## On the local computer
 
-* Start a new working branch from the current master branch. It is usually a good idea to first sync the local repo with github master branch (with local changes added on through `--rebase`) like so:
-
+* Sync your local master branch to github (with local changes added on through `--rebase`) and start a new working branch:
    ```
    git checkout master
    git pull origin master --rebase
-   ```
-   Then create and checkout the new working branch from the updated local master
-
-   ```  
    git checkout -b new_working_branch
    ```
-
 * Make and test the revisions ... code, pytest.
-* When tests pass, git commit the local working branch and push to github.
-  * The first time you push, set the tracking branch like so:
+* When pytests pass, git commit the local working branch and push to github.
+* The first time you push, set the tracking branch like so:
 
     ```git push --set-upstream origin new_working_branch```
 
-  * After that, you can push the current local branch with the short form:
+    After that, you can push the current local branch with the short form:
  
     ```git push origin```
-
-
-## Verify the push and CI
 
 * Go to the repo on github.com and confirm the working branch is updated as expected.
 * Go to travis-ci.com and confirm the latest commit passes the TravisCI build.
 
-When the development is done on the working branch and TravisCI is passing, make a pull request (PR) to the **dev** branch on github, see next.
+* When the development is done on the working branch and TravisCI is passing, make a pull request (PR) to the **dev** branch on github, see next.
 
 # Pull request (PR) to dev on github
 
@@ -93,7 +84,7 @@ This step refreshes the dev with reasonably solid changes and bug fixes between 
 
 * When TravisCI passes, merge the pull request, which triggers a TravisCI build.
 
-* After CI build confirm the merge deployed on Anaconda Cloud on label/pre-release.
+* After the CI build pass confirm the merge deployed the package on Anaconda Cloud on label/pre-release.
 
 
 # Stable release
