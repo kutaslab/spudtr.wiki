@@ -8,7 +8,7 @@ Version strings are Major.Minor.Patch (M.N.P) according to [Semantic Versioning 
 
 ## Stable M.N.P releases (rare)
 
-Github manual releases tagged vM.N.P on master branch are stable releases and auto-deploy to Anaconda Cloud `kutaslab/label/main` and PyPI as version M.N.P as stable release M.N.P, a snapshot, not subject to change.
+Github manual releases tagged vM.N.P on main branch are stable releases and auto-deploy to Anaconda Cloud `kutaslab/label/main` and PyPI as version M.N.P as stable release M.N.P, a snapshot, not subject to change.
 
 ## Development M.N.P.devX pre-releases (common).
 
@@ -16,7 +16,7 @@ Commits to dev branch tagged M.N.P.devX are auto-deployed to Anaconda Cloud `kut
 
 # Development cycle.
 
-The cycle begins with all repo M.N.P versions synced: github branch master == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == version M.N.P.
+The cycle begins with all repo M.N.P versions synced: github branch main == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == version M.N.P.
 
 After a stable M.N.P release the development version on the **dev** branch (immediately) increments the patch P and resets the .devX extension to M.N.P+1.dev0. 
 
@@ -24,13 +24,13 @@ Subsequent commits to dev increment the .devX extension which TravisCI deploys t
 
 When development cycle ends, the .devX extension is dropped for the final development commit on dev branch which auto-deploys M.N.P to conda label/pre-release.
 
-The dev branch with M.N.P. is pulled to master and (immediately) followed by a github manual release tagged vM.N.P which auto-deploys docs to gh-pages, conda label/main and PyPI.
+The dev branch with M.N.P. is pulled to main and (immediately) followed by a github manual release tagged vM.N.P which auto-deploys docs to gh-pages, conda label/main and PyPI.
 
-At this point all the repos are synced: github branch master == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == stable release M.N.P.
+At this point all the repos are synced: github branch main == branch dev == gh-pages == conda label/main == conda label/pre-release == PyPI == stable release M.N.P.
 
 Example version sequence (chronological order, note Anaconda Cloud Files are sorted in reverse chronological order, newest first)
 
-| version | branch master | branch dev | conda label main | conda label pre-release | PyPI | gh-pages |
+| version | branch main | branch dev | conda label main | conda label pre-release | PyPI | gh-pages |
 | ------- |--- | --- | --- | --- | --- | --- |
 | 0.0.9 | x | x | x | x | x | x |
 | 0.0.10.dev0 |  | x |  | x |  | |
@@ -40,8 +40,8 @@ Example version sequence (chronological order, note Anaconda Cloud Files are sor
 
 # Development: Best practices
 
-* Never work directly on the master branch in either local or github repos.
-* Never `git rebase` any branch that lives on github, master or otherwise.
+* Never work directly on the main branch in either local or github repos.
+* Never `git rebase` any branch that lives on github, main or otherwise.
 * If you `git rebase --interactive` on a local branch **only** modify commits that have not yet been pushed to github. 
 * Never use git tags beginning with the letter `v` unless releasing a stable version.
 
@@ -53,10 +53,10 @@ Example version sequence (chronological order, note Anaconda Cloud Files are sor
 
 ## On the local computer
 
-* Sync your local master branch to github (with local changes added on through `--rebase`) and start a new working branch:
+* Sync your local main branch to github (with local changes added on through `--rebase`) and start a new working branch:
    ```
-   git checkout master
-   git pull origin master --rebase
+   git checkout main
+   git pull origin main --rebase
    git checkout -b new_working_branch
    ```
 * Make and test the revisions ... code, pytest.
@@ -89,17 +89,17 @@ This step refreshes the dev with reasonably solid changes and bug fixes between 
 
 # Stable release
 
-Stable releases burn version numbers on PyPI so do all testing on dev branch and only do a stable release on master when everything is truly ready.
+Stable releases burn version numbers on PyPI so do all testing on dev branch and only do a stable release on main when everything is truly ready.
 
 In quick succession:
 
-* Double check the M.N.P version string on master in __init__.py increments the previous version string.
+* Double check the M.N.P version string on main in __init__.py increments the previous version string.
 
 * On dev branch drop the .devX extension from the M.N.P.devX version string and commit.
 
-* Make a pull request to master, tests pass and merge the PR.
+* Make a pull request to main, tests pass and merge the PR.
 
-* Check the version string on master __init__.py is M.N.P one last time.
+* Check the version string on main __init__.py is M.N.P one last time.
 
 * Do a manual github release tagged (exactly) vM.N.P with title M.N.P
 
