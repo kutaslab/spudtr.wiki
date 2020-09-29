@@ -46,15 +46,4 @@ conda install black codecov pytest-cov jupyter -c defaults -c conda-forge
 conda install nbsphinx sphinx_rtd_theme -c conda-forge
 ```
 
-5. Now you can work on spudtr code, in your repo in a conda environment w/ the latest versions of the spudtr dependencies. It is a good idea to refresh your local repo `master` branch to match the version you just installed. Assuming you have followed `spudtr` best practices and **NOT** made any commits on  local `master` branch, you can do this and safely make changes on the `new_working_branch` that will merge smoothly into the master branch on `github`.
-
-```
-git checkout master
-git pull origin master
-# git branch new_working_branch
-# git checkout new_working_branch 
-# or this two in one
-git checkout -b new_working_branch
-```
-
-This is not the only way to do new work, but it is safe.
+5. Now you can work on spudtr code, see the wiki page for developing and releasing.
