@@ -46,4 +46,4 @@ conda install black codecov pytest-cov jupyter -c defaults -c conda-forge
 conda install nbsphinx sphinx_rtd_theme -c conda-forge
 ```
 
-5. Now you can work on spudtr code, see the wiki page for developing and releasing.
+5. Now you can work on spudtr code, see the wiki page `Versions and releasing`
